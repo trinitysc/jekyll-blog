@@ -16,17 +16,9 @@ permalink: /events/
   </div>
 </div>
 
-{% assign featured_events_url = 'https://trinitysouthchch.churchsuite.com/-/calendar/283e3a3e-f612-40d2-9592-668130454991' %}
-<section class="row jumbotron p-3 mb-3" aria-labelledby="featured-events-heading">
-  <div class="col">
-    <h2 id="featured-events-heading">Featured Events</h2>
-    <a class="sr-only sr-only-focusable" href="{{ featured_events_url }}">View featured events on ChurchSuite</a>
-    <iframe src="{{ featured_events_url }}" title="Featured events from ChurchSuite" height="480"
-            style="display:block; width:100%; border:0;"></iframe>
-  </div>
-</section>
+{% include featured-events.html configuration="283e3a3e-f612-40d2-9592-668130454991" %}
 
-<div class="row" x-data="CSEvents({configuration: '27fb9deb-645e-4989-a343-1451745516ad'})">
+<div class="row pt-3" x-data="CSEvents({configuration: '27fb9deb-645e-4989-a343-1451745516ad'})">
   <template x-for="event in events">
     <!-- There can only be one element within the template -->
     <div class="col-sm-4 mb-3">
