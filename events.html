@@ -16,7 +16,9 @@ permalink: /events/
   </div>
 </div>
 
-<div class="row" x-data="CSEvents({configuration: '27fb9deb-645e-4989-a343-1451745516ad'})">
+{% include featured-events.html configuration="283e3a3e-f612-40d2-9592-668130454991" %}
+
+<div class="row pt-3" x-data="CSEvents({configuration: '27fb9deb-645e-4989-a343-1451745516ad'})">
   <template x-for="event in events">
     <!-- There can only be one element within the template -->
     <div class="col-sm-4 mb-3">
