@@ -2,6 +2,7 @@
 layout: base
 title: Welcome to Trinity
 permalink: /
+christmas_banner_ends: "2026-12-26T00:00:00+13:00"
 ---
 
 <div class="banner vignette vignette-small p-0 m-0" style="position:sticky; top:0;">
@@ -10,14 +11,20 @@ permalink: /
 <div style="display:block; padding:0; margin:0; background-color: white; position:relative;">
   <div class="container pt-4">
     <main>
-      <section class="row mb-4 p-0">
+      <section id="christmas-promotion" class="row mb-4 p-0">
         <div class="col-12 mb-2">
           <h2>Christmas at Trinity</h2>
           <a href="/christmas/">
             <img src="/media/banners/Christmas_Banner.jpg" alt="See Christmas service times at Trinity" style="width:100%;" />
           </a>
+          <a class="btn btn-primary mt-3" href="/christmas/">See Christmas service times</a>
         </div>
       </section>
+      <script>
+        if (Date.now() >= Date.parse({{ page.christmas_banner_ends | jsonify }})) {
+          document.getElementById("christmas-promotion").remove();
+        }
+      </script>
       <div class="row mtb-4">
         <div class="col-12 mb-1">
           <div class="jumbotron locators row mb-4 p-4">
@@ -44,13 +51,13 @@ permalink: /
       </div>
       <div class="row mb-4 p-0">
         <div class="col-12 mb-2">
-          <h2 class="mt-3">Christianity Explored</h2>
-          <a href="/christianity-explored">
-            <img src="/media/events/christianity-explored-banner.webp" alt="Introducing God" style="width:100%;" />
+          <h2 class="mt-3">Introducing God</h2>
+          <a href="/introducing-god">
+            <img src="/media/introducing-god.png" alt="Introducing God" style="width:100%;" />
           </a>
           <p>
-            Our <a href="/christianity-explored">Christianity Explored course</a> is a chance
-            for you to explore who Jesus is and how you can know him. <a href="/christianity-explored">Find out more</a>.
+            Our <a href="/introducing-god">Introducing God course</a> is a chance
+            for you to explore who God is and how you can know him. <a href="/introducing-god">Find out more</a>.
           </p>
 
         </div>
@@ -88,13 +95,13 @@ permalink: /
 
       <div class="row mb-4 p-0">
         <div class="col-12 mb-2">
-          <h2 class="mt-3">Introducing God</h2>
-          <a href="/introducing-god">
-            <img src="/media/introducing-god.png" alt="Introducing God" style="width:100%;" />
+          <h2 class="mt-3">Christianity Explored</h2>
+          <a href="/christianity-explored">
+            <img src="/media/events/christianity-explored-banner.webp" alt="Christianity Explored" style="width:100%;" />
           </a>
           <p>
-            Our <a href="/introducing-god">Introducing God course</a> is a chance
-            for you to explore who God is and how you can know him. <a href="/introducing-god">Find out more</a>.
+            Our <a href="/christianity-explored">Christianity Explored course</a> is a chance
+            for you to explore who Jesus is and how you can know him. <a href="/christianity-explored">Find out more</a>.
           </p>
 
         </div>
