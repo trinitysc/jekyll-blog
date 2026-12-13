@@ -3,6 +3,7 @@ layout: base
 title: Welcome to Trinity
 permalink: /
 ---
+christmas_banner_ends: "2026-12-26T00:00:00+13:00"
 
 <div class="banner vignette vignette-small p-0 m-0" style="position:sticky; top:0;">
   <img style="width:100%" alt="{{ page.title }}" src="/media/banners/people.png" />
@@ -10,14 +11,21 @@ permalink: /
 <div style="display:block; padding:0; margin:0; background-color: white; position:relative;">
   <div class="container pt-4">
     <main>
-      <section class="row mb-4 p-0">
+      <section id="christmas-promotion" class="row mb-4 p-0">
         <div class="col-12 mb-2">
           <h2>Christmas at Trinity</h2>
           <a href="/christmas/">
             <img src="/media/banners/Christmas_Banner.jpg" alt="See Christmas service times at Trinity" style="width:100%;" />
           </a>
+          <a class="btn btn-primary mt-3" href="/christmas/">See Christmas service times</a>
         </div>
       </section>
+       <script>
+        if (Date.now() >= Date.parse({{ page.christmas_banner_ends | jsonify }})) {
+          document.getElementById("christmas-promotion").remove();
+        }
+      </script>
+      
       <div class="row mtb-4">
         <div class="col-12 mb-1">
           <div class="jumbotron locators row mb-4 p-4">
