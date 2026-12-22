@@ -3,8 +3,16 @@ layout: base
 title: Welcome to Trinity
 permalink: /
 christmas_banner_ends: "2026-12-26T00:00:00+13:00"
+january_notice_ends: "2027-02-01T00:00:00+13:00"
 ---
-
+<div id="january-notice" class="bg-primary text-white text-center py-2 px-3">
+  Usual services run throughout January
+</div>
+<script>
+  if (Date.now() >= Date.parse({{ page.january_notice_ends | jsonify }})) {
+    document.getElementById("january-notice").remove();
+  }
+</script>
 <div class="banner vignette vignette-small p-0 m-0" style="position:sticky; top:0;">
   <img style="width:100%" alt="{{ page.title }}" src="/media/banners/people.png" />
 </div>
